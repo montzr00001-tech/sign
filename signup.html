@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body{
+             background: linear-gradient(135deg, #fd6601, #ec5f1d, #e44a4a); /* أزرق غامق + رمادي */;
+             justify-content: center;
+             align-items: center;
+             flex-direction: column;
+             font-family: "Rubik",sans-serif;
+        }
+        .signup{
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0,0, 0.3);
+            width: 60%;
+            height: 50%;
+            text-align: center;
+            display: flex;
+            justify-content:center;
+            flex-direction: column;
+            align-items: center;
+            padding-left: 240px;
+            text-align: center;
+            padding-right: 240px;
+            padding-bottom: 150px;
+            margin-top: 45px;
+            margin-left: 45px;
+            margin-right: 45px;
+        }
+        .signup h2{
+           margin-bottom: 20px;
+           color: #ec5f1d;
+        }
+        .signup input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    #aas {
+      width: 100%;
+      padding: 12px;
+      background: #e65100;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #aas:hover{
+        color: #110b08;
+    }
+    a{
+        margin-top: 10px;
+        width: 100%;
+        background:#e65100;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+        text-decoration: none;
+        bottom: 0;
+    }
+    a:hover{
+        color: #110b08;
+    }
+    </style>
+</head>
+<body>
+    <dev class="signup">
+        <h2>تسجيل دخول</h2>
+        <form id="login" >
+            <input id="name" type="text" placeholder="الاسم الكامل" required>
+            <input id="email" type="email" placeholder="البريد الالكتروني" required>
+            <input id="password" type="password" placeholder="الرمز السري" minlength="6" maxlength="12" required>
+            <input id="aas" type="submit" placeholder="تسجيل" required>
+            <a  href="index.html">رجوع</a>
+        </form>
+    </dev>
+    <script>
+        document.getElementById('login').addEventListener("submit",function(e){
+            e.preventDefault(); //يمنع اعادة تحميل الصفحة//
+
+            //اخذ البيانات من الحقول//
+            let name = document.getElementById('name').value;
+            let email = document.getElementById('email').value;
+            let password = document.getElementById('password').value;
+
+            //localstoarge تخزين البيانات في //
+            localStorage.setItem("admin_name",name);
+            localStorage.setItem("admin_email",email);
+            localStorage.setItem("admin_password",password)
+
+            
+            Swal.fire({
+                 title: "تم حفظ بياناتك بنجاح!",
+                  icon: "success",
+                 draggable: true
+});
+        })
+    </script>
+</body>
+</html>
